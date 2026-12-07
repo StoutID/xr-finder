@@ -120,6 +120,11 @@
   .list-item small{color:var(--muted)}
   textarea.msg{width:100%;min-height:70px;border:1px solid var(--field);border-radius:8px;padding:8px;font:inherit}
 
+  #introDlg{max-width:600px;box-shadow:0 0 0 2px var(--gold),0 0 24px 6px rgba(242,181,28,.65),0 0 60px 16px rgba(242,181,28,.35)}
+  #introDlg .dlg-body p{margin:0 0 12px}
+  #introDlg .dlg-body p.small{color:var(--muted);font-size:14px}
+  #introDlg .dlg-actions{justify-content:flex-end;margin-top:6px}
+  footer .btn.link{padding:0;text-decoration:underline;font-size:inherit}
   footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 20px 30px}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
   .toast.show{opacity:1}
@@ -250,6 +255,20 @@
       <button class="btn primary" id="emailList" hidden>Email list to the XR Lab</button>
       <button class="btn" id="copyList">Copy list</button>
       <button class="btn" id="clearList">Clear list</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="introDlg" aria-labelledby="introTitle" aria-describedby="introText">
+  <div class="dlg-head">
+    <h2 id="introTitle">Before you begin</h2>
+  </div>
+  <div class="dlg-body" id="introText">
+    <p>This tool is here to help faculty and IAS staff <b>explore and think through how XR experiences and software could fit into their courses</b>.</p>
+    <p>The matches are suggestions based on each program's description and the 2026–27 Undergraduate Bulletin. They aren't endorsements or guarantees, and availability, pricing and licensing can change.</p>
+    <p>If something looks promising, contact the XR Lab<span id="introEmail"></span>. <b>We'll do our best to help you acquire the experience and integrate it into your course.</b></p>
+    <div class="dlg-actions">
+      <button class="btn primary" id="introOk">I understand, start exploring</button>
     </div>
   </div>
 </dialog>
@@ -447,7 +466,7 @@ function writeHash(){
   if(state.plat.size) h.set("plat", [...state.plat].join("|"));
   if(state.sort !== "rel") h.set("sort", state.sort);
   const s = h.toString();
-  history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
+  try { history.replaceState(null, "", s ? "#" + s : location.pathname + location.search); } catch(e){}
 }
 function readHash(){
   const h = new URLSearchParams(location.hash.slice(1));
@@ -572,10 +591,21 @@ document.addEventListener("keydown", e => { if(e.key === "/" && !/input|textarea
 // ---------- init ----------
 const active = P.filter(p => !p.off).length;
 $("#subtitle").textContent = `${active} VR/XR experiences matched to UW-Stout degrees and 2026–27 courses`;
-$("#foot").innerHTML = `${esc(DATA.labName)} · Data from “${esc(DATA.source)}” · Updated ${esc(DATA.built)}. Course matches are representative, not exhaustive; check licensing with the XR Lab before planning a class.`;
+$("#foot").innerHTML = `<button class="btn link" id="aboutLink">About this tool</button> · ${esc(DATA.labName)} · Data from “${esc(DATA.source)}” · Updated ${esc(DATA.built)}. Course matches are representative, not exhaustive; check licensing with the XR Lab before planning a class.`;
 updateListCount();
 readHash();
 update();
+
+// ---------- disclaimer (shown once per browser session) ----------
+const intro = $("#introDlg");
+if(DATA.labEmail) $("#introEmail").innerHTML = ` at <a href="mailto:${esc(DATA.labEmail)}">${esc(DATA.labEmail)}</a>`;
+let introY = 0;
+function showIntro(){ if(!intro.open){ introY = window.scrollY; intro.showModal(); $("#introOk").focus({preventScroll:true}); window.scrollTo(0, introY); } }
+$("#introOk").onclick = () => { try{ sessionStorage.setItem("xrFinderIntroSeen", "1"); }catch(e){} intro.close(); $("#q").focus({preventScroll:true}); };
+intro.addEventListener("close", () => { requestAnimationFrame(() => window.scrollTo(0, introY)); try{ sessionStorage.setItem("xrFinderIntroSeen", "1"); }catch(e){} });
+let seen = false; try{ seen = sessionStorage.getItem("xrFinderIntroSeen") === "1"; }catch(e){}
+if(!seen) showIntro();
+$("#aboutLink").onclick = showIntro;
 })();
 </script>
 </body>
