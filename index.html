@@ -6,7 +6,7 @@
 <title>XR Experience Finder</title>
 <style>
   :root{
-    --navy:#14284b; --navy-2:#1f3a68; --brand:#00A3E0; --brand-dark:#0077A8; --brand-soft:#e5f6fc; --field:#8a94a6; --ink:#1b2230; --muted:#5b6475;
+    --navy:#14284b; --navy-2:#1f3a68; --brand:#00A3E0; --brand-dark:#0077A8; --brand-soft:#e5f6fc; --gold:#F2B51C; --gold-edge:#8A6200; --field:#8a94a6; --ink:#1b2230; --muted:#5b6475;
     --line:#dfe3ea; --bg:#f5f7fa; --card:#fff; --accent:#2457c5; --accent-soft:#e8eefc;
     --ok:#1d7a46; --ok-soft:#e3f4ea; --warn:#9a5b00; --warn-soft:#fdf1dc; --off:#8a2b2b; --off-soft:#f8e5e5;
     --radius:10px; --shadow:0 1px 2px rgba(20,40,75,.06),0 2px 8px rgba(20,40,75,.06);
@@ -29,8 +29,9 @@
   .btn:hover{border-color:#b9c2d0}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.primary:hover{background:#1c47a6}
-  .btn.brand{background:var(--brand);border-color:var(--brand);color:var(--navy);font-weight:600}
-  .btn.brand:hover{background:#33b5e6;border-color:#33b5e6}
+  .btn.brand{background:var(--navy);border:2px solid var(--brand);color:#fff;font-weight:600}
+  .btn.brand:hover{background:#2a3d5e;border-color:var(--brand)}
+  .btn.brand .gold{color:var(--gold)}
   .btn.link{border:none;background:none;color:var(--accent);padding:4px 6px}
   .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.star:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   header.top :focus-visible,.hero :focus-visible,.dlg-head :focus-visible{outline-color:#fff}
@@ -74,7 +75,7 @@
   .card h3 button:hover{text-decoration:underline}
   .card h3 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .star{border:none;background:none;font-size:20px;line-height:1;color:var(--muted);padding:2px}
-  .star[aria-pressed=true]{color:var(--brand-dark)}
+  .star[aria-pressed=true]{color:var(--gold);-webkit-text-stroke:1px var(--gold-edge)}
   .cats{display:flex;flex-wrap:wrap;gap:5px}
   .tag{font-size:12px;background:#eef1f6;color:#36405a;border-radius:6px;padding:2px 8px}
   .desc{color:#384152;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
@@ -100,7 +101,7 @@
   .dlg-head{background:var(--navy);color:#fff;padding:18px 22px;display:flex;gap:12px;align-items:flex-start;border-bottom:4px solid var(--brand)}
   .dlg-head h2{margin:0;font-size:22px;flex:1}
   .dlg-head .star{color:#8fa0c4}
-  .dlg-head .star[aria-pressed=true]{color:var(--brand)}
+  .dlg-head .star[aria-pressed=true]{color:var(--gold);-webkit-text-stroke:0}
   .x{border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;width:34px;height:34px;font-size:20px}
   .dlg-body{padding:18px 22px 22px;max-height:70vh;overflow:auto}
   .dlg-body h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:18px 0 6px}
@@ -145,7 +146,7 @@
       <p id="subtitle">Find VR/XR experiences that fit your courses, program, and research</p>
     </div>
     <div class="spacer"></div>
-    <button class="btn brand" id="listBtn" aria-haspopup="dialog">★ My list <span id="listCount">(0)</span></button>
+    <button class="btn brand" id="listBtn" aria-haspopup="dialog"><span class="gold" aria-hidden="true">★</span> My list <span class="gold" id="listCount">(0)</span></button>
   </div>
 </header>
 
