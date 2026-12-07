@@ -596,15 +596,14 @@ updateListCount();
 readHash();
 update();
 
-// ---------- disclaimer (shown once per browser session) ----------
+// ---------- disclaimer (shown every time the page loads) ----------
 const intro = $("#introDlg");
 if(DATA.labEmail) $("#introEmail").innerHTML = ` at <a href="mailto:${esc(DATA.labEmail)}">${esc(DATA.labEmail)}</a>`;
 let introY = 0;
 function showIntro(){ if(!intro.open){ introY = window.scrollY; intro.showModal(); $("#introOk").focus({preventScroll:true}); window.scrollTo(0, introY); } }
-$("#introOk").onclick = () => { try{ sessionStorage.setItem("xrFinderIntroSeen", "1"); }catch(e){} intro.close(); $("#q").focus({preventScroll:true}); };
-intro.addEventListener("close", () => { requestAnimationFrame(() => window.scrollTo(0, introY)); try{ sessionStorage.setItem("xrFinderIntroSeen", "1"); }catch(e){} });
-let seen = false; try{ seen = sessionStorage.getItem("xrFinderIntroSeen") === "1"; }catch(e){}
-if(!seen) showIntro();
+$("#introOk").onclick = () => { intro.close(); $("#q").focus({preventScroll:true}); };
+intro.addEventListener("close", () => { requestAnimationFrame(() => window.scrollTo(0, introY)); });
+showIntro();
 $("#aboutLink").onclick = showIntro;
 })();
 </script>
