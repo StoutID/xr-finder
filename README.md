@@ -2,7 +2,7 @@
 
 A search page that helps faculty find VR/XR experiences that fit their department, courses, degree programs and research interests.
 
-**Live site:** `https://<your-github-username>.github.io/<repository-name>/` (replace with your GitHub username and repository name)
+**Live site:** `https://stoutid.github.io/xr-finder/` (replace with your GitHub username and repository name)
 
 ## What's in this repository
 
