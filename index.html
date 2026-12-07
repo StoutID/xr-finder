@@ -6,7 +6,7 @@
 <title>XR Experience Finder</title>
 <style>
   :root{
-    --navy:#14284b; --navy-2:#1f3a68; --gold:#f2b51c; --ink:#1b2230; --muted:#5b6475;
+    --navy:#14284b; --navy-2:#1f3a68; --brand:#00A3E0; --brand-dark:#0077A8; --brand-soft:#e5f6fc; --field:#8a94a6; --ink:#1b2230; --muted:#5b6475;
     --line:#dfe3ea; --bg:#f5f7fa; --card:#fff; --accent:#2457c5; --accent-soft:#e8eefc;
     --ok:#1d7a46; --ok-soft:#e3f4ea; --warn:#9a5b00; --warn-soft:#fdf1dc; --off:#8a2b2b; --off-soft:#f8e5e5;
     --radius:10px; --shadow:0 1px 2px rgba(20,40,75,.06),0 2px 8px rgba(20,40,75,.06);
@@ -19,7 +19,7 @@
   button{font:inherit;cursor:pointer}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  header.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+  header.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--brand)}
   .wrap{max-width:1320px;margin:0 auto;padding:0 20px}
   .top .wrap{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
   .brand h1{margin:0;font-size:24px;letter-spacing:.2px}
@@ -29,9 +29,12 @@
   .btn:hover{border-color:#b9c2d0}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.primary:hover{background:#1c47a6}
-  .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
+  .btn.brand{background:var(--brand);border-color:var(--brand);color:var(--navy);font-weight:600}
+  .btn.brand:hover{background:#33b5e6;border-color:#33b5e6}
   .btn.link{border:none;background:none;color:var(--accent);padding:4px 6px}
-  .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.star:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
+  .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.star:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  header.top :focus-visible,.hero :focus-visible,.dlg-head :focus-visible{outline-color:#fff}
+  ::placeholder{color:var(--muted);opacity:1}
 
   .hero{background:linear-gradient(180deg,var(--navy-2),#2a4a80);padding:22px 0 26px;color:#fff}
   .searchbox{display:flex;gap:10px;align-items:stretch}
@@ -47,7 +50,7 @@
   .filters h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
   .f{margin-bottom:16px}
   .f label.t,.f .t{display:block;font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
-  .f select,.f input[type=text],.f input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .f select,.f input[type=text],.f input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--field);border-radius:8px;font:inherit;background:#fff}
   .f .checks label{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:14px;cursor:pointer}
   .f .checks .n{margin-left:auto;color:var(--muted);font-size:12.5px}
   .toggle{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
@@ -56,7 +59,7 @@
   .resultsbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
   .resultsbar .count{font-weight:600}
   .resultsbar .spacer{flex:1}
-  .resultsbar select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);font:inherit;background:#fff}
+  .resultsbar select{padding:6px 8px;border-radius:8px;border:1px solid var(--field);font:inherit;background:#fff}
   .active{display:flex;flex-wrap:wrap;gap:6px}
   .pill{background:var(--accent-soft);color:var(--accent);border:none;border-radius:999px;padding:3px 10px;font-size:13px}
   .pill::after{content:" ×";font-weight:700}
@@ -64,14 +67,14 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:border-color .15s, transform .15s}
   .card:hover{border-color:#b8c6e6;transform:translateY(-1px)}
-  .card.off{opacity:.75}
+  .card.off{background:#f7f8fa;border-style:dashed}
   .card .head{display:flex;gap:8px;align-items:flex-start}
   .card h3{margin:0;font-size:17px;line-height:1.3;flex:1}
   .card h3 button{all:unset;cursor:pointer}
   .card h3 button:hover{text-decoration:underline}
-  .card h3 button:focus-visible{outline:3px solid #8fb0ff}
-  .star{border:none;background:none;font-size:20px;line-height:1;color:#b7bfcc;padding:2px}
-  .star[aria-pressed=true]{color:var(--gold)}
+  .card h3 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .star{border:none;background:none;font-size:20px;line-height:1;color:var(--muted);padding:2px}
+  .star[aria-pressed=true]{color:var(--brand-dark)}
   .cats{display:flex;flex-wrap:wrap;gap:5px}
   .tag{font-size:12px;background:#eef1f6;color:#36405a;border-radius:6px;padding:2px 8px}
   .desc{color:#384152;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
@@ -83,21 +86,21 @@
   .b.unk{background:#eef1f6;color:var(--muted)}
   .b.plat{background:#f1f3f7;color:#3d4659;font-weight:500}
   .b.offb{background:var(--off-soft);color:var(--off)}
-  .why{font-size:13px;background:#fbf7e9;border-left:3px solid var(--gold);padding:6px 8px;border-radius:0 6px 6px 0;color:#4a4228}
-  .why b{color:#2c2614}
+  .why{font-size:13px;background:var(--brand-soft);border-left:3px solid var(--brand);padding:6px 8px;border-radius:0 6px 6px 0;color:var(--ink)}
+  .why b{color:var(--ink)}
   .card .foot{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding-top:4px;border-top:1px dashed var(--line)}
   .card .foot .spacer{flex:1}
-  mark{background:#ffe99a;color:inherit;border-radius:2px;padding:0 1px}
+  mark{background:#b3e6f8;color:var(--ink);font-weight:600;border-radius:2px;padding:0 1px}
 
   .empty{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:40px;text-align:center;color:var(--muted)}
   .more{display:flex;justify-content:center;margin-top:18px}
 
   dialog{border:none;border-radius:14px;padding:0;max-width:820px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
   dialog::backdrop{background:rgba(15,25,45,.55)}
-  .dlg-head{background:var(--navy);color:#fff;padding:18px 22px;display:flex;gap:12px;align-items:flex-start;border-bottom:4px solid var(--gold)}
+  .dlg-head{background:var(--navy);color:#fff;padding:18px 22px;display:flex;gap:12px;align-items:flex-start;border-bottom:4px solid var(--brand)}
   .dlg-head h2{margin:0;font-size:22px;flex:1}
-  .dlg-head .star{color:#7f8db0}
-  .dlg-head .star[aria-pressed=true]{color:var(--gold)}
+  .dlg-head .star{color:#8fa0c4}
+  .dlg-head .star[aria-pressed=true]{color:var(--brand)}
   .x{border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;width:34px;height:34px;font-size:20px}
   .dlg-body{padding:18px 22px 22px;max-height:70vh;overflow:auto}
   .dlg-body h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:18px 0 6px}
@@ -114,7 +117,7 @@
   .list-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
   .list-item .grow{flex:1}
   .list-item small{color:var(--muted)}
-  textarea.msg{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+  textarea.msg{width:100%;min-height:70px;border:1px solid var(--field);border-radius:8px;padding:8px;font:inherit}
 
   footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 20px 30px}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
@@ -142,7 +145,7 @@
       <p id="subtitle">Find VR/XR experiences that fit your courses, program, and research</p>
     </div>
     <div class="spacer"></div>
-    <button class="btn gold" id="listBtn" aria-haspopup="dialog">★ My list <span id="listCount">(0)</span></button>
+    <button class="btn brand" id="listBtn" aria-haspopup="dialog">★ My list <span id="listCount">(0)</span></button>
   </div>
 </header>
 
@@ -224,7 +227,7 @@
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dlg-head">
     <h2 id="dlgTitle"></h2>
-    <button class="star" id="dlgStar" aria-pressed="false" title="Add to my list">★</button>
+    <button class="star" id="dlgStar" aria-pressed="false" title="Add to my list" aria-label="Add to my list">☆</button>
     <button class="x" data-close aria-label="Close">×</button>
   </div>
   <div class="dlg-body" id="dlgBody"></div>
@@ -394,7 +397,7 @@ function card(r, toks){
   const why = r.ctx.length ? `<div class="why"><b>Fits:</b> ${r.ctx.slice(0,3).map(c => hl(c, toks)).join("; ")}${r.ctx.length > 3 ? ` <i>+${r.ctx.length-3} more</i>` : ""}</div>` : "";
   return `<article class="card${p.off ? " off" : ""}">
     <div class="head"><h3><button data-open="${p.id}">${hl(p.n, toks)}</button></h3>
-      <button class="star" data-star="${p.id}" aria-pressed="${on}" aria-label="${on ? "Remove from" : "Add to"} my list: ${esc(p.n)}" title="${on ? "Remove from" : "Add to"} my list">★</button></div>
+      <button class="star" data-star="${p.id}" aria-pressed="${on}" aria-label="${on ? "Remove from" : "Add to"} my list: ${esc(p.n)}" title="${on ? "Remove from" : "Add to"} my list">${on ? "★" : "☆"}</button></div>
     <div class="cats">${p.cats.map(c => `<span class="tag">${hl(c, toks)}</span>`).join("")}</div>
     <p class="desc">${hl(p.desc || p.use[0] || "", toks)}</p>
     ${why}
@@ -470,7 +473,7 @@ function resetAll(){
 function openDetail(id){
   const p = P[id]; const dlg = $("#dlg");
   $("#dlgTitle").textContent = p.n;
-  const star = $("#dlgStar"); star.dataset.star = id; star.setAttribute("aria-pressed", LIST.has(p.n));
+  const star = $("#dlgStar"); star.dataset.star = id; star.setAttribute("aria-pressed", LIST.has(p.n)); star.textContent = LIST.has(p.n) ? "★" : "☆";
   const pri = new Set(p.pri);
   const degs = p.deg.map(d => `<li>${esc(d)}${pri.has(d) ? ` <span class="b free">Primary fit</span>` : ""}</li>`).join("");
   const crs = p.crs.map(c => { const [code, ...t] = c.split(" "); return `<li><span class="crs-code">${esc(code)}</span>${esc(t.join(" "))}</li>`; }).join("");
@@ -502,7 +505,7 @@ function toggleStar(id){
   saveList();
   const on = LIST.has(p.n);
   document.querySelectorAll(`[data-star="${id}"]`).forEach(b => {
-    if(b.classList.contains("star")){ b.setAttribute("aria-pressed", on); b.title = (on ? "Remove from" : "Add to") + " my list"; }
+    if(b.classList.contains("star")){ b.setAttribute("aria-pressed", on); b.title = (on ? "Remove from" : "Add to") + " my list"; b.textContent = on ? "★" : "☆"; }
     else b.textContent = on ? "✓ In my list" : "★ Add to my list";
   });
   toast(on ? `Added “${p.n}” to your list` : `Removed “${p.n}”`);
